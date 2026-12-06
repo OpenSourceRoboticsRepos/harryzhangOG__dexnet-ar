@@ -4,7 +4,7 @@ year: 2020
 repo: harryzhangOG__dexnet-ar
 url: https://github.com/harryzhangOG/dexnet-ar
 commit: 417d24c
-paper: Dex-Net AR: Distributed Deep Grasp Planning Using a Commodity Cellphone and Augmented Reality App
+paper: "Dex-Net AR: Distributed Deep Grasp Planning Using a Commodity Cellphone and Augmented Reality App"
 languages: Python, C++ (fragment), Swift/Obj-C++/Metal (iOS app)
 ros: none
 upstream_docker: none
@@ -13,14 +13,14 @@ base_image: ubuntu:20.04 (+ nvidia-tensorflow 1.15.5+nv22.12, gqcnn v1.3.0, same
 gpu_required: optional
 data: synthetic (ARKit-style point cloud of a box on a table, 4490 pts); downloaded FC-GQCNN-4.0-PJ weights (model_zoo.zip 1.19 GB Google Drive mirror, 2.4 MB kept)
 demo: unmodified clean.py -> cutPlane.py -> knnProcess.py -> depth.py / depth_v2.py on a synthetic ARKit cloud, Dex-Net 4.0 FC-GQCNN-4.0-PJ grasp on the depth_v2 image, aruco.cpp via a harness, cam_intrinsics.py parse
-run_command: docker build --progress=plain -t osrr/harryzhangog__dexnet-ar:demo . && docker run --rm --name osrr_dexnetar -e PYOPENGL_PLATFORM=osmesa -v $PWD/out:/out osrr/harryzhangog__dexnet-ar:demo   (GPU: --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all instead of osmesa)
+run_command: "docker build --progress=plain -t osrr/harryzhangog__dexnet-ar:demo . && docker run --rm --name osrr_dexnetar -e PYOPENGL_PLATFORM=osmesa -v $PWD/out:/out osrr/harryzhangog__dexnet-ar:demo   (GPU: --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all instead of osmesa)"
 result: partial
-result_detail: CPU run: all 6 upstream scripts + aruco fragment run on a synthetic ARKit cloud (cutPlane keeps 1492 pts, 98% on the object; depth_v2 1200x1200 depth image), FC-GQCNN-4.0-PJ grasp on the box Q=0.797 (axis along the box, not across); aruco pose err 0.85 deg; RESULT: PASS. No real ARKit data and no iOS app; GPU planning unverified (cuDNN launch failure, then host GPU unavailable)
-fixes: no sample data -> synthetic ARKit-style cloud generator; perception.DepthImage moved to autolab_core -> injected shim module; knnProcess euclidean(vector, scalar) fails on SciPy>=1.7 -> legacy _validate_vector; trimesh>=3.2x drops faces of uv_sphere(0.0005) (empty render, infinite inpaint loop) -> trimesh 3.9.43; PyOpenGL 3.1.6 for EGL; aruco.cpp fragment -> harness that defines intrinsics/ir/axes_ and #includes it; plt.show -> savefig; FC-GQ-CNN on full 1200x1200 -> 640x480 crop with shifted intrinsics; Box model links dead -> Drive mirror (from fcgqcnn replication)
+result_detail: "CPU run: all 6 upstream scripts + aruco fragment run on a synthetic ARKit cloud (cutPlane keeps 1492 pts, 98% on the object; depth_v2 1200x1200 depth image), FC-GQCNN-4.0-PJ grasp on the box Q=0.797 (axis along the box, not across); aruco pose err 0.85 deg; RESULT: PASS. No real ARKit data and no iOS app; GPU planning unverified (cuDNN launch failure, then host GPU unavailable)"
+fixes: "no sample data -> synthetic ARKit-style cloud generator; perception.DepthImage moved to autolab_core -> injected shim module; knnProcess euclidean(vector, scalar) fails on SciPy>=1.7 -> legacy _validate_vector; trimesh>=3.2x drops faces of uv_sphere(0.0005) (empty render, infinite inpaint loop) -> trimesh 3.9.43; PyOpenGL 3.1.6 for EGL; aruco.cpp fragment -> harness that defines intrinsics/ir/axes_ and #includes it; plt.show -> savefig; FC-GQ-CNN on full 1200x1200 -> 640x480 crop with shifted intrinsics; Box model links dead -> Drive mirror (from fcgqcnn replication)"
 image_size: 11.9 GB
 build_minutes: 4 (base layers cached from the fcgqcnn replication; ~20 from scratch)
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
