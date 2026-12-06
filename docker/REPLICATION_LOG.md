@@ -72,7 +72,8 @@ Looking at `grasp_fcgqcnn_pj.png`: the box shows clearly in the inpainted depth 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2020/repos/harryzhangOG__dexnet-ar
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/harryzhangOG__dexnet-ar.git
+cd harryzhangOG__dexnet-ar
 docker build --progress=plain -t osrr/harryzhangog__dexnet-ar:demo .
 # CPU (verified)
 docker run --rm --name osrr_dexnetar -e PYOPENGL_PLATFORM=osmesa -v $PWD/out:/out osrr/harryzhangog__dexnet-ar:demo
